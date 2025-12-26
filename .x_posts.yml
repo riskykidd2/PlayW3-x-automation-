@@ -1,0 +1,37 @@
+import yaml
+from datetime import datetime, timedelta
+
+# ---------- CONFIG ----------
+# List your post topics here
+topics = [
+    "New feature announcement",
+    "Daily PlayW3 tip",
+    "Motivational quote",
+    "Fun fact about crypto airdrops",
+    "CTA sign up to PlayW3 greeting https://cash.playw3.com"
+]
+
+# When the first post should go out (UTC)
+start_time = datetime.utcnow() + timedelta(minutes=5)
+
+# Interval between posts in hours
+interval_hours = 24
+
+# Output file
+output_file = ".x_posts.yml"
+# ----------------------------
+
+posts = []
+
+for i, topic in enumerate(topics):
+    post_time = start_time + timedelta(hours=i * interval_hours)
+    posts.append({
+        "text": f"{topic} 🚀",  # You can customize formatting here
+        "post_at": post_time.strftime("%Y-%m-%dT%H:%M:%SZ")
+    })
+
+# Write to .x_posts.yml
+with open(output_file, "w") as f:
+    yaml.dump({"posts": posts}, f, sort_keys=False)
+
+print(f"{len(posts)} posts generated in {output_file}.")
